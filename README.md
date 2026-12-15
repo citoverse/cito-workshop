@@ -1,58 +1,35 @@
-# Cito Workshop
+# cito workshops
 
-Install packages:
+Material for workshops on the R package [cito](https://github.com/citoverse/cito), which fits deep neural networks with R's formula syntax on the torch backend and interprets them with explainable AI (xAI) methods.
+
+Each workshop has its own folder with its scripts and a README describing the event:
+
+| Folder | Workshop |
+|---|---|
+| [2024-10-CitoWorkshop](2024-10-CitoWorkshop/) | First cito workshop (October 2024): DNNs, xAI, CNNs, embeddings, multi-species SDM |
+| [2027-01-ISEC-Merida](2027-01-ISEC-Merida/) | Deep species distribution modeling with cito, ISEC 2027, Mérida, México, 9 January 2027 (in preparation) |
+
+## Software setup
+
+You need a recent version of R. Install cito from CRAN, then the torch backend (libtorch, downloaded once, a few hundred MB):
 
 ```r
-devtools::install_github('citoverse/cito')
-devtools::install_github(repo = "TheoreticalEcology/EcoData", dependencies = F, build_vignettes = F)
+install.packages("cito")
+torch::install_torch()
 ```
 
-## 1 - Introduction to cito
+Check that torch works:
 
-- How to fit simple fully-connected neural networks
-- Adjusting learning rate and epochs to improve convergence
-- Regularization in cito
-- Automatic hyperparameter tuning in cito
-
-```
-01_Intro.R
+```r
+library(cito)
+torch::torch_is_installed()   # should be TRUE
 ```
 
+Most examples use data from the EcoData package, which is only on GitHub:
 
-## 2 - Inference with cito (using explainable AI)
-
-- PDP, ALE, Feature Importance, and Average conditional effects in cito
-- Confidence intervals
-
-```
-02_xAI.R
+```r
+install.packages("remotes")
+remotes::install_github("TheoreticalEcology/EcoData", dependencies = FALSE, build_vignettes = FALSE)
 ```
 
-## 3 - Convolutional neural networks
-
-- Multi-class task - predicting flower species from images
-
-```
-03_CNN.R
-```
-
-Trouble shooting for the flower dataset:
-
-Sometimes `EcoData::dataset_flower()` cannot download the data automatically (depends on the OS and security settings). The dataset can also be downloaded manually from  https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1 
-
-
-## 4 - Bonus
-
-- Embeddings
-- Likelihoods and residual checks
-
-```
-04_Embeddings.R
-```
-
-- Multi-Species SDM
-
-```
-05_MultiSpecies.R
-```
-
+Further packages used by single scripts are loaded at the top of each script.
