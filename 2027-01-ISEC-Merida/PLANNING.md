@@ -47,7 +47,7 @@ One dataset for blocks 1-5 is preferable (same region and species throughout). T
 
 **B. Deneu et al. 2021** (doi 10.1371/journal.pcbi.1008856). French plant occurrences with 64x64 patches of 33 environmental variables; the paper points to https://gitlab.inria.fr/bdeneu/cnn-sdm.
 - Pro: real data from a published deep SDM, many species (also usable for block 4).
-- Contra: presence-only (pseudo-absences needed); content, size and licence of the repository not yet checked.
+- Contra: presence-only (pseudo-absences needed). Checked 15 December 2026: the repository holds `full_dataset.csv` (10 MB; 97,683 records of 4,520 species, at most 778 per species, 42 species with at least 200) and `rasters.zip` (504 MB); patches are cut by Python code (`lib/raster.py`); no licence file.
 
 Other datasets from deep SDM papers were checked on 15 December 2026 and are too large for a workshop (tens to hundreds of GB): GeoLifeCLEF 2020-2022, GeoPlant (arXiv 2408.13928), DeepOrchidSeries (doi 10.5281/zenodo.4972594), Deepbiosphere (Gillespie et al. 2024, PNAS 121(37): e2318296121).
 
