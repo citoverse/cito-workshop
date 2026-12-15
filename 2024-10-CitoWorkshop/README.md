@@ -1,11 +1,13 @@
-# Cito Workshop
+# Cito Workshop (October 2024)
 
-Install packages:
+First cito workshop; the material was added to this repository on 8 October 2024. Event details were not recorded.
 
-```r
-devtools::install_github('citoverse/cito')
-devtools::install_github(repo = "TheoreticalEcology/EcoData", dependencies = F, build_vignettes = F)
-```
+Known issues with cito 1.2.1 (tested December 2026; the scripts are kept as they were used):
+
+- `03_CNN.R`: the `cnn()` call sets `epochs` twice and fails; `cnn()` now needs the labels as a factor, character vector or matrix instead of a numeric vector; the transfer-learning block predicts from `cnn.fit` instead of `resnet`. On Windows, `EcoData::dataset_flower()` saves a corrupt file because it downloads in text mode; download it manually with `download.file("https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1", path.expand("~/.EcoData/flower.rda"), mode = "wb")`.
+- `04_Embeddings.R`: the `Salamanders` data need `library(glmmTMB)`.
+
+Install the packages as described in the [repository README](../README.md#software-setup).
 
 ## 1 - Introduction to cito
 
@@ -36,9 +38,7 @@ devtools::install_github(repo = "TheoreticalEcology/EcoData", dependencies = F, 
 03_CNN.R
 ```
 
-Trouble shooting for the flower dataset:
-
-Sometimes `EcoData::dataset_flower()` cannot download the data automatically (depends on the OS and security settings). The dataset can also be downloaded manually from  https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1 
+Trouble shooting for the flower dataset: see the known issues above.
 
 
 ## 4 - Bonus
