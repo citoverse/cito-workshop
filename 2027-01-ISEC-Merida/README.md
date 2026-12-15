@@ -19,7 +19,7 @@ The workshop introduces deep regression modeling in R with cito, using examples 
 
 ## Schedule and material
 
-In preparation.
+In preparation; draft in [PLANNING.md](PLANNING.md).
 
 ## Software setup
 
