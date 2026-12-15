@@ -36,7 +36,11 @@ Working document for the instructors. Participant information goes into [README.
 ## Open points
 
 - **SDM dataset for blocks 1-3:** the 2024 material uses `EcoData::elephant`, which has no coordinates, so spatially blocked evaluation and prediction maps need another dataset. Ideally the same region and species as the CNN example.
-- **CNN dataset:** a search of deep SDM papers for a small open dataset is running. The fallback is our own dataset: real environmental rasters, patches around points, a virtual species with a known neighbourhood effect.
+- **CNN dataset:** a search of deep SDM papers (15 December 2026) found no small, openly licensed patch dataset:
+  - GeoLifeCLEF 2020-2022, GeoPlant (arXiv 2408.13928), DeepOrchidSeries (doi 10.5281/zenodo.4972594) and Deepbiosphere (Gillespie et al. 2024, PNAS 121(37): e2318296121) are tens to hundreds of GB.
+  - Deneu et al. 2021 (doi 10.1371/journal.pcbi.1008856) points to https://gitlab.inria.fr/bdeneu/cnn-sdm (64x64 patches, French plants, presence-only); its content, size and licence could not be read.
+
+  Recommended: our own dataset, with real rasters for a region (e.g. Mexico), patches around points, and a virtual species with a known neighbourhood effect, so that participants can see what a CNN gains over a point-based model. WorldClim does not allow redistribution, so participants create the patches themselves from a script (geodata, terra) with a fixed seed. Check the Deneu GitLab by hand as a real-data alternative.
 - **2024 scripts as a base:** they need updating for cito 1.2.1 (see known issues in `../2024-10-CitoWorkshop/README.md`). They evaluate on in-sample data only and have no prediction maps and no exercises.
 - Check before use that the DHARMa residual workflow and custom losses work with cito 1.2.1.
 - Remove the link from README.md to this file once the final schedule is in the README.
