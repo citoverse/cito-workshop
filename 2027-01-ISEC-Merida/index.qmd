@@ -4,8 +4,6 @@ description: "International Statistical Ecology Conference (ISEC), Mérida, Mexi
 author:
   - name: Florian Hartig
   - name: Mariana Sáenz-Ramírez
-date: 2027-01-09
-date-format: "D MMMM YYYY"
 ---
 
 - **Place:** ENES Unidad Mérida campus, Universidad Nacional Autónoma de México (UNAM)
@@ -48,7 +46,7 @@ library(cito)
 packageVersion("cito")          # should be 1.2.1 or higher
 torch::torch_is_installed()     # should be TRUE
 
-fit <- dnn(Sepal.Length ~ ., data = iris, epochs = 20L)   # should show a falling loss curve
+fit <- dnn(Sepal.Length ~ ., data = iris, epochs = 20L)   # the loss should fall
 ```
 
 If the installation of torch fails, see the [installation help of the torch package](https://torch.mlverse.org/docs/articles/installation.html).
