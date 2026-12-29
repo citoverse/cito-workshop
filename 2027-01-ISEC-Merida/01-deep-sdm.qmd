@@ -1,0 +1,7 @@
+---
+title: "Block 1: SDMs with neural networks"
+---
+
+[Slides](01-deep-sdm-slides.qmd){target="_blank"}
+
+*In preparation.*

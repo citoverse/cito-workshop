@@ -1,0 +1,7 @@
+---
+title: "Block 3: Multi-species SDMs"
+---
+
+[Slides](03-multi-species-slides.qmd){target="_blank"}
+
+*In preparation.*

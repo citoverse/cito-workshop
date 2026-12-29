@@ -1,0 +1,7 @@
+---
+title: "Block 1: SDMs with neural networks"
+subtitle: "cito workshop, ISEC 2027, Mérida"
+format:
+  revealjs:
+    theme: [default, ../theme.scss]
+---

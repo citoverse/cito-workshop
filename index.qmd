@@ -1,0 +1,18 @@
+---
+title: "Workshops on the R package cito"
+toc: false
+---
+
+[cito](https://github.com/citoverse/cito) is an R package that fits deep neural networks with R's formula syntax and interprets them with explainable AI (xAI) methods. It uses the torch backend.
+
+This website collects the material of our workshops.
+
+## Next workshop
+
+[Deep species distribution modeling and other regression models with the cito R package](2027-01-ISEC-Merida/index.qmd), International Statistical Ecology Conference (ISEC), Mérida, Mexico, 9 January 2027
+
+## More
+
+- [cito workshop 2024](2024-10-CitoWorkshop/index.qmd)
+- [cito on CRAN](https://cran.r-project.org/package=cito), with vignettes
+- Questions about the package: [cito issues](https://github.com/citoverse/cito/issues)
