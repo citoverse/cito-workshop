@@ -1,0 +1,134 @@
+---
+title: "Introduction to cito"
+---
+
+Fit fully connected neural networks with `dnn()`, check that they converge, and control overfitting.
+
+```{r setup, message = FALSE}
+library(cito)
+library(EcoData)
+set.seed(42)
+torch::torch_manual_seed(42)
+```
+
+## Regression and classification
+
+`dnn()` uses R's formula syntax; the loss corresponds to the family of a GLM. For a continuous response we use the mean squared error:
+
+```{r regression, fig.show = "hold"}
+fit <- dnn(Sepal.Width ~ Sepal.Length + Petal.Length, data = iris, loss = "mse", verbose = FALSE)
+plot(iris$Sepal.Width, predict(fit), xlab = "observed", ylab = "predicted")
+abline(0, 1)
+```
+
+For a response with several classes, the cross-entropy loss gives one probability per class:
+
+```{r classification, fig.show = "hide"}
+fit <- dnn(Species ~ Sepal.Width + Petal.Length, data = iris, loss = "cross-entropy", verbose = FALSE)
+pred <- predict(fit, type = "response")   # default: scale of the link
+head(round(pred, 2), 3)
+mean(apply(pred, 1, which.max) == as.integer(iris$Species))   # accuracy on the training data
+```
+
+## Species distribution model
+
+Presence and absence of the African elephant with (standardized) bioclimatic variables as predictors. We fit the models to 500 sites and evaluate them on the others.
+
+```{r elephant}
+elephant <- EcoData::elephant$occurenceData
+train <- sample.int(nrow(elephant), 500)
+df <- elephant[train, ]
+test <- elephant[-train, ]
+
+fit <- dnn(Presence ~ bio1 + bio2, data = df, loss = "bernoulli", verbose = FALSE)
+Metrics::auc(test$Presence, predict(fit, test, type = "response"))
+```
+
+`hidden` sets the architecture, one number of nodes per hidden layer. There is usually no need to change the activation function.
+
+```{r architecture}
+fit <- dnn(Presence ~ bio1 + bio2, data = df, loss = "bernoulli",
+           hidden = c(5L, 10L), activation = "relu", verbose = FALSE, plot = FALSE)
+Metrics::auc(test$Presence, predict(fit, test, type = "response"))
+```
+
+## Convergence
+
+Always check that the model has converged. The loss is the error of the model and should fall clearly below the baseline, a model with only an intercept. The learning rate `lr` is the step size of the updates.
+
+::: {.panel-tabset}
+
+## Too high
+
+The loss jumps far above the baseline (green line) and stays there.
+
+```{r lrhigh}
+fit <- dnn(Presence ~ bio1 + bio2, data = df, loss = "bernoulli", lr = 2,
+           burnin = Inf, verbose = FALSE, plot = FALSE)
+baseline <- -mean(dbinom(df$Presence, 1, mean(df$Presence), log = TRUE))
+plot(train_l ~ epoch, data = fit$losses, type = "b", ylim = c(0, max(train_l)), ylab = "loss")
+abline(h = baseline, col = "seagreen", lwd = 2)
+```
+
+## Too low
+
+The loss hardly changes.
+
+```{r lrlow}
+fit <- dnn(Presence ~ bio1 + bio2, data = df, loss = "bernoulli", lr = 0.00001, burnin = Inf, verbose = FALSE)
+```
+
+## Suitable
+
+If the loss is still falling at the end, increase the number of `epochs`.
+
+```{r lrgood}
+fit <- dnn(Presence ~ bio1 + bio2, data = df, loss = "bernoulli", lr = 0.1, epochs = 200L, verbose = FALSE)
+```
+
+:::
+
+## Overfitting and regularization
+
+With `validation = 0.2`, 20 % of the data are held out. If the validation loss rises while the training loss still falls, the model overfits. A penalty on the weights (`lambda`; `alpha` mixes L1 and L2) or dropout reduce this.
+
+::: {.panel-tabset}
+
+## No regularization
+
+```{r overfit}
+set.seed(2); torch::torch_manual_seed(2)   # same validation data in all three fits
+fit <- dnn(Presence ~ ., data = df, loss = "bernoulli", lr = 0.2, epochs = 300L, batchsize = 100L,
+           validation = 0.2, verbose = FALSE)
+```
+
+## Penalty
+
+```{r penalty}
+set.seed(2); torch::torch_manual_seed(2)   # same validation data in all three fits
+fit <- dnn(Presence ~ ., data = df, loss = "bernoulli", lr = 0.2, epochs = 300L, batchsize = 100L,
+           validation = 0.2, lambda = 0.01, alpha = 0.8, verbose = FALSE)
+```
+
+## Dropout
+
+```{r dropout}
+set.seed(2); torch::torch_manual_seed(2)   # same validation data in all three fits
+fit <- dnn(Presence ~ ., data = df, loss = "bernoulli", lr = 0.2, epochs = 300L, batchsize = 100L,
+           validation = 0.2, dropout = 0.3, verbose = FALSE)
+```
+
+:::
+
+## Tuning
+
+The best values of these hyperparameters depend on the data. With `tune()` in place of a value, cito tries random combinations and compares them by cross-validation. This takes a few minutes, so it is not run here.
+
+```{r tuning, eval = FALSE}
+fit <- dnn(Presence ~ ., data = df, loss = "bernoulli", epochs = 300L, validation = 0.2,
+           lr = tune(lower = 0.05, upper = 0.2),
+           lambda = tune(values = c(0.0001, 0.001, 0.01)),
+           alpha = tune(lower = 0.5, upper = 1),
+           dropout = tune(lower = 0, upper = 0.3),
+           tuning = config_tuning(CV = 2L))
+```

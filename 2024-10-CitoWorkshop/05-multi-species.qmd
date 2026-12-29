@@ -1,0 +1,47 @@
+---
+title: "Multi-species SDM"
+---
+
+One network predicts the occurrence of 12 eucalypt species from the environment. All species share the hidden layers.
+
+```{r setup, message = FALSE}
+library(cito)
+library(ggplot2)
+set.seed(42)
+torch::torch_manual_seed(42)
+
+load(url("https://github.com/TheoreticalEcology/s-jSDM/raw/master/sjSDM/data/eucalypts.rda"))
+df <- data.frame(eucalypts$PA, scale(eucalypts$env))
+dim(df)
+```
+
+## Several responses with cbind()
+
+```{r fit}
+fit <- dnn(cbind(ALA, ARE, BAX, CAM, GON, MEL, OBL, OVA, WIL, ALP, VIM, ARO.SAB) ~ .,
+           data = df, loss = "bernoulli", hidden = c(50L, 50L), epochs = 200L, batchsize = 50L,
+           lr = 0.1, lambda = 0.001, alpha = 1, validation = 0.2,
+           lr_scheduler = config_lr_scheduler("reduce_on_plateau", patience = 7),
+           early_stopping = 14, verbose = FALSE)
+```
+
+- `lr_scheduler` reduces the learning rate if the loss has not decreased for 7 epochs
+- `early_stopping` ends the training if the validation loss has not decreased for 14 epochs
+
+The predictions have one column per species:
+
+```{r predict}
+round(head(predict(fit, type = "response"), 3), 2)
+```
+
+## Effects per species
+
+```{r ale}
+#| fig-cap: "Effect of temperature variability (cvTemp) on each species."
+#| fig-height: 7
+#| fig-width: 9
+plots <- ALE(fit, variable = "cvTemp", plot = FALSE)
+do.call(gridExtra::grid.arrange, plots)
+```
+
+For confidence bands, add `bootstrap = 20L` to the `dnn()` call.

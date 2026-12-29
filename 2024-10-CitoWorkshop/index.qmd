@@ -1,0 +1,25 @@
+---
+title: "cito workshop 2024"
+---
+
+An introduction to deep neural networks in R with cito, from fully connected to convolutional networks. The pages contain the code of the workshop, updated for cito 1.2.1, with its results.
+
+| Part | Content |
+|:-----|:--------|
+| [1. Introduction to cito](01-intro.qmd) | Fitting networks, convergence, regularization, tuning |
+| [2. Explainable AI and uncertainty](02-xai.qmd) | Importance, effect plots, bootstrap, interactions |
+| [3. Convolutional neural networks](03-cnn.qmd) | Classifying photos of flowers, transfer learning |
+| [4. Embeddings, likelihoods and residual checks](04-embeddings-likelihoods.qmd) | Grouping factors, count data, DHARMa |
+| [5. Multi-species SDM](05-multi-species.qmd) | One network for 12 eucalypt species |
+
+## Installation
+
+```r
+install.packages(c("cito", "ggplot2", "gridExtra", "Metrics",
+                   "DHARMa", "glmmTMB", "mlmRev", "remotes"))
+torch::install_torch()
+remotes::install_github("TheoreticalEcology/EcoData",
+                        dependencies = FALSE, build_vignettes = FALSE)
+```
+
+To run a page yourself, download the [repository](https://github.com/citoverse/cito-workshop) and open its `.qmd` file in RStudio.
