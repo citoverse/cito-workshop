@@ -2,6 +2,19 @@
 title: "Images and other complex data as predictors"
 ---
 
-[Open the slides](02-complex-predictors-slides.qmd){.btn .btn-outline-primary target="_blank"}
+<iframe class="slides-frame" src="02-complex-predictors-slides.html" title="Slides" allowfullscreen></iframe>
 
-*In preparation.*
+[Open the slides in full screen](02-complex-predictors-slides.qmd){target="_blank"}
+
+*Planned content; it may still change.*
+
+## Standard approach
+
+- Reduce satellite images to summary statistics, e.g. the mean vegetation index, and use them as predictors
+
+## With cito
+
+- Embeddings: use the output of a pretrained foundation model as predictors in `dnn()`
+- End-to-end training: fit a convolutional neural network (CNN) directly to the images with `cnn()`
+- Multimodal network: combine images and tabular predictors with `mmn()`
+- Compare the approaches: when is the additional effort worthwhile?

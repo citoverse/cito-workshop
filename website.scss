@@ -16,7 +16,17 @@ td em { color: #5c6670; }
 div.sourceCode { border: 1px solid $cito-border; border-radius: .375rem; }
 pre > code.sourceCode > span { overflow-wrap: anywhere; }
 
-a.btn { margin-top: .5rem; }
+// slides in a page, with a small link below; Quarto shows the arrows on the slides only online,
+// not at localhost or 127.0.0.1 (preview: use 127.0.0.2)
+.slides-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: .25rem;
+  border: 1px solid $cito-border;
+  border-radius: .375rem;
+}
+.slides-frame + p { font-size: .85rem; text-align: right; }
 
 .nav-footer { border-top: 1px solid $cito-border; }
 

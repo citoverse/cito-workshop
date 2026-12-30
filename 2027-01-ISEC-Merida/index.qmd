@@ -20,8 +20,8 @@ date-format: "D MMMM YYYY"
 
 | Time | Session | Slides |
 |:-----|:------|:-------|
-| 09:00 | [Introduction to cito and installation check](00-intro.qmd) | [Slides](00-intro-slides.qmd){target="_blank"} |
-| 09:30 | [1. Fitting our first deep SDMs with cito](01-deep-sdm.qmd) | [Slides](01-deep-sdm-slides.qmd){target="_blank"} |
+| 09:00 | Welcome and installation check | |
+| 09:15 | [1. Introduction to the cito package and first SDMs with cito](01-deep-sdm.qmd) | [Slides](01-deep-sdm-slides.qmd){target="_blank"} |
 | 10:45 | *Break* | |
 | 11:00 | [2. Images and other complex data as predictors](02-complex-predictors.qmd) | [Slides](02-complex-predictors-slides.qmd){target="_blank"} |
 | 12:30 | *Lunch* | |

@@ -31,9 +31,7 @@ website:
         - section: "ISEC 2027, Mérida"
           href: 2027-01-ISEC-Merida/index.qmd
           contents:
-            - text: "Introduction to cito and installation check"
-              href: 2027-01-ISEC-Merida/00-intro.qmd
-            - text: "1. Fitting our first deep SDMs with cito"
+            - text: "1. Introduction to the cito package and first SDMs with cito"
               href: 2027-01-ISEC-Merida/01-deep-sdm.qmd
             - text: "2. Images and other complex data as predictors"
               href: 2027-01-ISEC-Merida/02-complex-predictors.qmd

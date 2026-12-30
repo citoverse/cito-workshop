@@ -1,7 +1,27 @@
 ---
-title: "Fitting our first deep SDMs with cito"
+title: "Introduction to the cito package and first SDMs with cito"
 ---
 
-[Open the slides](01-deep-sdm-slides.qmd){.btn .btn-outline-primary target="_blank"}
+<iframe class="slides-frame" src="01-deep-sdm-slides.html" title="Slides" allowfullscreen></iframe>
 
-*In preparation.*
+[Open the slides in full screen](01-deep-sdm-slides.qmd){target="_blank"}
+
+*Planned content; it may still change.*
+
+## Introduction
+
+- What species distribution models (SDMs) do
+- From logistic regression (GLM) and GAMs to random forests and neural networks
+- Overview of the cito package
+
+## Standard approach
+
+- GLM, GAM or random forest for one species
+
+## With cito
+
+- Fit a neural network with `dnn()` instead of the GLM or GAM, with the same predictors; smooth terms such as `s()` are not needed
+- Check convergence and tune the network
+- Evaluate it on spatially separated data
+- Interpret it with explainable AI: variable importance, effect plots
+- Uncertainty with the bootstrap

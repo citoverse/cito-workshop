@@ -1,7 +1,0 @@
----
-title: "Introduction to cito and installation check"
----
-
-[Open the slides](00-intro-slides.qmd){.btn .btn-outline-primary target="_blank"}
-
-*In preparation.*

@@ -1,7 +1,0 @@
----
-title: "Introduction to cito and installation check"
-subtitle: "cito workshop, ISEC 2027, Mérida"
-format:
-  revealjs:
-    theme: [default, ../theme.scss]
----
