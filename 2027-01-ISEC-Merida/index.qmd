@@ -3,7 +3,11 @@ title: "Deep species distribution modeling and other regression models with the 
 description: "International Statistical Ecology Conference (ISEC), Mérida, Mexico, 9 January 2027"
 author:
   - name: Florian Hartig
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/prof-dr-florian-hartig
   - name: Mariana Sáenz-Ramírez
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/mariana-saenz
+  - name: Maximilian Pichler
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/dr-maximilian-pichler
 ---
 
 - **Place:** ENES Unidad Mérida campus, Universidad Nacional Autónoma de México (UNAM)

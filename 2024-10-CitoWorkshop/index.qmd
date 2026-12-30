@@ -1,5 +1,8 @@
 ---
 title: "cito workshop 2024"
+author:
+  - name: Maximilian Pichler
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/dr-maximilian-pichler
 ---
 
 An introduction to deep neural networks in R with cito, from fully connected to convolutional networks. The pages contain the code of the workshop, updated for cito 1.2.1, with its results.

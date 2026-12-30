@@ -68,7 +68,3 @@ format:
     theme: [cosmo, theme.scss, website.scss]
     toc: true
     code-overflow: wrap
-
-language:
-  title-block-author-single: "Instructor"
-  title-block-author-plural: "Instructors"
