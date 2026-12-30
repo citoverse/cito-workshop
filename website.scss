@@ -10,12 +10,15 @@ td em { color: #5c6670; }
 // sidebar: name of the workshop and current page
 #quarto-sidebar .sidebar-item-section > .sidebar-item-container .menu-text { font-weight: 600; color: $cito-text; }
 #quarto-sidebar .sidebar-link.active { font-weight: 600; }
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container .active .menu-text { color: inherit; }
 
 // long code lines are wrapped instead of cut off
 div.sourceCode { border: 1px solid $cito-border; border-radius: .375rem; }
 pre > code.sourceCode > span { overflow-wrap: anywhere; }
 
 a.btn { margin-top: .5rem; }
+
+.nav-footer { border-top: 1px solid $cito-border; }
 
 // workshops on the start page
 .workshop {

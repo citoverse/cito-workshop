@@ -8,6 +8,8 @@ author:
     url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/mariana-saenz
   - name: Maximilian Pichler
     url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/dr-maximilian-pichler
+date: 2027-01-09
+date-format: "D MMMM YYYY"
 ---
 
 - **Place:** ENES Unidad Mérida campus, Universidad Nacional Autónoma de México (UNAM)
@@ -16,17 +18,17 @@ author:
 
 ## Program
 
-| Time | Block | Slides |
+| Time | Session | Slides |
 |:-----|:------|:-------|
-| 09:00 | [Introduction and installation check](00-intro.qmd) | [Slides](00-intro-slides.qmd){target="_blank"} |
-| 09:30 | [1. SDMs with neural networks](01-deep-sdm.qmd) | [Slides](01-deep-sdm-slides.qmd){target="_blank"} |
+| 09:00 | [Introduction to cito and installation check](00-intro.qmd) | [Slides](00-intro-slides.qmd){target="_blank"} |
+| 09:30 | [1. Fitting our first deep SDMs with cito](01-deep-sdm.qmd) | [Slides](01-deep-sdm-slides.qmd){target="_blank"} |
 | 10:45 | *Break* | |
-| 11:00 | [2. Complex predictors](02-complex-predictors.qmd) | [Slides](02-complex-predictors-slides.qmd){target="_blank"} |
+| 11:00 | [2. Images and other complex data as predictors](02-complex-predictors.qmd) | [Slides](02-complex-predictors-slides.qmd){target="_blank"} |
 | 12:30 | *Lunch* | |
-| 13:30 | [3. Multi-species SDMs](03-multi-species.qmd) | [Slides](03-multi-species-slides.qmd){target="_blank"} |
-| 14:30 | [4. Joint SDMs](04-joint-sdm.qmd) | [Slides](04-joint-sdm-slides.qmd){target="_blank"} |
+| 13:30 | [3. Sharing information: multi-species SDMs](03-multi-species.qmd) | [Slides](03-multi-species-slides.qmd){target="_blank"} |
+| 14:30 | [4. Conditional predictions: joint SDMs](04-joint-sdm.qmd) | [Slides](04-joint-sdm-slides.qmd){target="_blank"} |
 | 15:30 | *Break* | |
-| 15:45 | [5. Integrated SDMs](05-integrated-sdm.qmd) | [Slides](05-integrated-sdm-slides.qmd){target="_blank"} |
+| 15:45 | [5. Using multiple data types: integrated SDMs](05-integrated-sdm.qmd) | [Slides](05-integrated-sdm-slides.qmd){target="_blank"} |
 | 16:45 | Wrap-up | |
 | 17:00 | *End* | |
 

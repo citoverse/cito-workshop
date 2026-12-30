@@ -1,5 +1,5 @@
 ---
-title: "Block 3: Multi-species SDMs"
+title: "Sharing information: multi-species SDMs"
 subtitle: "cito workshop, ISEC 2027, Mérida"
 format:
   revealjs:

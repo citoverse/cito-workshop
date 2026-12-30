@@ -1,5 +1,5 @@
 ---
-title: "Block 4: Joint SDMs"
+title: "Conditional predictions: joint SDMs"
 ---
 
 [Open the slides](04-joint-sdm-slides.qmd){.btn .btn-outline-primary target="_blank"}

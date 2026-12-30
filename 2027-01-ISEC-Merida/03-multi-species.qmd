@@ -1,5 +1,5 @@
 ---
-title: "Block 3: Multi-species SDMs"
+title: "Sharing information: multi-species SDMs"
 ---
 
 [Open the slides](03-multi-species-slides.qmd){.btn .btn-outline-primary target="_blank"}

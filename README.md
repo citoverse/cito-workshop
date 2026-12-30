@@ -12,3 +12,7 @@ Each workshop has its own folder and pages on the [website](https://citoverse.gi
 ## Editing the website
 
 After changing a page (`*.qmd`), run `quarto render` and commit the page together with `_freeze/`, which holds the computed results. Changed data, sourced scripts or package versions are not detected; delete the folder of the page in `_freeze/` to compute it again.
+
+## License
+
+Texts and slides [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), code MIT, see [LICENSE.md](LICENSE.md).

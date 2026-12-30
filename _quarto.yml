@@ -22,31 +22,32 @@ website:
         href: https://github.com/citoverse/cito-workshop
         aria-label: GitHub repository
   page-navigation: true
+  page-footer:
+    left: "Texts and slides: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), code: MIT ([license](https://github.com/citoverse/cito-workshop/blob/main/LICENSE.md))"
+    right: "[Legal notice / Privacy](https://florianhartig.github.io/impressum/)"
   sidebar:
     - id: isec2027
       contents:
         - section: "ISEC 2027, Mérida"
+          href: 2027-01-ISEC-Merida/index.qmd
           contents:
-            - text: "Overview and program"
-              href: 2027-01-ISEC-Merida/index.qmd
-            - text: "Introduction and installation check"
+            - text: "Introduction to cito and installation check"
               href: 2027-01-ISEC-Merida/00-intro.qmd
-            - text: "Block 1: SDMs with neural networks"
+            - text: "1. Fitting our first deep SDMs with cito"
               href: 2027-01-ISEC-Merida/01-deep-sdm.qmd
-            - text: "Block 2: Complex predictors"
+            - text: "2. Images and other complex data as predictors"
               href: 2027-01-ISEC-Merida/02-complex-predictors.qmd
-            - text: "Block 3: Multi-species SDMs"
+            - text: "3. Sharing information: multi-species SDMs"
               href: 2027-01-ISEC-Merida/03-multi-species.qmd
-            - text: "Block 4: Joint SDMs"
+            - text: "4. Conditional predictions: joint SDMs"
               href: 2027-01-ISEC-Merida/04-joint-sdm.qmd
-            - text: "Block 5: Integrated SDMs"
+            - text: "5. Using multiple data types: integrated SDMs"
               href: 2027-01-ISEC-Merida/05-integrated-sdm.qmd
     - id: cito2024
       contents:
         - section: "cito workshop 2024"
+          href: 2024-10-CitoWorkshop/index.qmd
           contents:
-            - text: "Overview"
-              href: 2024-10-CitoWorkshop/index.qmd
             - text: "1. Introduction to cito"
               href: 2024-10-CitoWorkshop/01-intro.qmd
             - text: "2. Explainable AI"
@@ -68,3 +69,11 @@ format:
     theme: [cosmo, theme.scss, website.scss]
     toc: true
     code-overflow: wrap
+
+# formulas without loading MathJax from an external server
+html-math-method: mathml
+
+language:
+  title-block-author-single: "Author / Instructor"
+  title-block-author-plural: "Authors / Instructors"
+  title-block-published: "Date"

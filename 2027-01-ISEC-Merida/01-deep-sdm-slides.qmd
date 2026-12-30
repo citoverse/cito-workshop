@@ -1,5 +1,5 @@
 ---
-title: "Block 1: SDMs with neural networks"
+title: "Fitting our first deep SDMs with cito"
 subtitle: "cito workshop, ISEC 2027, Mérida"
 format:
   revealjs:

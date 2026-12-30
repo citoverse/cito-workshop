@@ -1,5 +1,5 @@
 ---
-title: "Block 5: Integrated SDMs"
+title: "Using multiple data types: integrated SDMs"
 subtitle: "cito workshop, ISEC 2027, Mérida"
 format:
   revealjs:

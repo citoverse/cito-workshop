@@ -1,5 +1,5 @@
 ---
-title: "Block 1: SDMs with neural networks"
+title: "Fitting our first deep SDMs with cito"
 ---
 
 [Open the slides](01-deep-sdm-slides.qmd){.btn .btn-outline-primary target="_blank"}

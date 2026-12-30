@@ -1,5 +1,5 @@
 ---
-title: "Block 5: Integrated SDMs"
+title: "Using multiple data types: integrated SDMs"
 ---
 
 [Open the slides](05-integrated-sdm-slides.qmd){.btn .btn-outline-primary target="_blank"}

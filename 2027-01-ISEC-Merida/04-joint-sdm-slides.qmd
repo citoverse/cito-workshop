@@ -1,5 +1,5 @@
 ---
-title: "Block 4: Joint SDMs"
+title: "Conditional predictions: joint SDMs"
 subtitle: "cito workshop, ISEC 2027, Mérida"
 format:
   revealjs:

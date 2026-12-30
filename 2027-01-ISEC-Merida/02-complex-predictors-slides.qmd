@@ -1,5 +1,5 @@
 ---
-title: "Block 2: Complex predictors"
+title: "Images and other complex data as predictors"
 subtitle: "cito workshop, ISEC 2027, Mérida"
 format:
   revealjs:
