@@ -1,0 +1,8 @@
+---
+title: "Legal notice / Privacy"
+toc: false
+---
+
+**Contact for this website:** [Dr. Maximilian Pichler](https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/dr-maximilian-pichler), Faculty of Biology and Preclinical Medicine, University of Regensburg, Universitätsstraße 31, 93053 Regensburg, Germany
+
+**Privacy:** This website is hosted on GitHub Pages. GitHub logs and stores the IP address of every visitor for security purposes, see [data collection by GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The website itself sets no cookies and uses no tracking or analytics services.

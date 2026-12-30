@@ -24,7 +24,9 @@ website:
   page-navigation: true
   page-footer:
     left: "Texts and slides: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), code: MIT ([license](https://github.com/citoverse/cito-workshop/blob/main/LICENSE.md))"
-    right: "[Legal notice / Privacy](https://florianhartig.github.io/impressum/)"
+    right:
+      - text: "Legal notice / Privacy"
+        href: legal-notice.qmd
   sidebar:
     - id: isec2027
       contents:
