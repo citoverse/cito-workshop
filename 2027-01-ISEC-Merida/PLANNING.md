@@ -1,5 +1,7 @@
 # Planning notes: ISEC 2027 cito workshop
 
+State of 15 December 2026. The current program is on the workshop page (`index.qmd`), and the 2024 material has since been updated.
+
 Working document for the instructors. Participant information goes into [README.md](README.md).
 
 ## Decisions (15 December 2026)

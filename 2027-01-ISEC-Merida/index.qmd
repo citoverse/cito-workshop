@@ -1,0 +1,58 @@
+---
+title: "Deep species distribution modeling and other regression models with the cito R package"
+description: "International Statistical Ecology Conference (ISEC), Mérida, Mexico, 9 January 2027"
+author:
+  - name: Florian Hartig
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/prof-dr-florian-hartig
+  - name: Mariana Sáenz-Ramírez
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/mariana-saenz
+  - name: Maximilian Pichler
+    url: https://www.uni-regensburg.de/biologie-vorklinische-medizin/forschen/arbeitsgruppen/ag-hartig/team/dr-maximilian-pichler
+date: 2027-01-09
+date-format: "D MMMM YYYY"
+---
+
+- **Place:** ENES Unidad Mérida campus, Universidad Nacional Autónoma de México (UNAM)
+- **Language:** English
+- **Links:** [workshop descriptions](https://statisticalecology.org/workshops/), [venue and travel](https://statisticalecology.org/local-travel-information/)
+
+## Program
+
+| Time | Session | Slides |
+|:-----|:------|:-------|
+| 09:00 | Welcome and installation check | |
+| 09:15 | [1. Introduction to the cito package and first SDMs with cito](01-deep-sdm.qmd) | [Slides](01-deep-sdm-slides.qmd){target="_blank"} |
+| 10:45 | *Break* | |
+| 11:00 | [2. Images and other complex data as predictors](02-complex-predictors.qmd) | [Slides](02-complex-predictors-slides.qmd){target="_blank"} |
+| 12:30 | *Lunch* | |
+| 13:30 | [3. Sharing information: multi-species SDMs](03-multi-species.qmd) | [Slides](03-multi-species-slides.qmd){target="_blank"} |
+| 14:30 | [4. Conditional predictions: joint SDMs](04-joint-sdm.qmd) | [Slides](04-joint-sdm-slides.qmd){target="_blank"} |
+| 15:30 | *Break* | |
+| 15:45 | [5. Using multiple data types: integrated SDMs](05-integrated-sdm.qmd) | [Slides](05-integrated-sdm-slides.qmd){target="_blank"} |
+| 16:45 | Wrap-up | |
+| 17:00 | *End* | |
+
+: {tbl-colwidths="[12,68,20]"}
+
+The times are preliminary.
+
+## Installation (before the workshop) {#installation}
+
+Please install the software before you travel: the torch backend is a download of a few hundred MB. We recommend R 4.5 or newer. On Linux, first install the system libraries (Debian/Ubuntu: `libtiff-dev libjpeg-dev libpng-dev cmake`).
+
+```r
+install.packages("cito")
+torch::install_torch()
+```
+
+Restart R and check that everything works:
+
+```r
+library(cito)
+packageVersion("cito")          # should be 1.2.1 or higher
+torch::torch_is_installed()     # should be TRUE
+
+fit <- dnn(Sepal.Length ~ ., data = iris, epochs = 20L)   # the loss should fall
+```
+
+If the installation of torch fails, see the [installation help of the torch package](https://torch.mlverse.org/docs/articles/installation.html).

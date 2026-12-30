@@ -2,34 +2,17 @@
 
 Material for workshops on the R package [cito](https://github.com/citoverse/cito), which fits deep neural networks with R's formula syntax on the torch backend and interprets them with explainable AI (xAI) methods.
 
-Each workshop has its own folder with its scripts and a README describing the event:
+Each workshop has its own folder and pages on the [website](https://citoverse.github.io/cito-workshop/), with material and installation instructions:
 
 | Folder | Workshop |
 |---|---|
-| [2024-10-CitoWorkshop](2024-10-CitoWorkshop/) | First cito workshop (October 2024): DNNs, xAI, CNNs, embeddings, multi-species SDM |
 | [2027-01-ISEC-Merida](2027-01-ISEC-Merida/) | Deep species distribution modeling with cito, ISEC 2027, Mérida, México, 9 January 2027 (in preparation) |
+| [2024-10-CitoWorkshop](2024-10-CitoWorkshop/) | cito workshop 2024: DNNs, xAI, CNNs, embeddings, multi-species SDM |
 
-## Software setup
+## Editing the website
 
-You need a recent version of R. Install cito from CRAN, then the torch backend (libtorch, downloaded once, a few hundred MB):
+After changing a page (`*.qmd`), run `quarto render` and commit the page together with `_freeze/`, which holds the computed results. Changed data, sourced scripts or package versions are not detected; delete the folder of the page in `_freeze/` to compute it again.
 
-```r
-install.packages("cito")
-torch::install_torch()
-```
+## License
 
-Check that torch works:
-
-```r
-library(cito)
-torch::torch_is_installed()   # should be TRUE
-```
-
-Most examples use data from the EcoData package, which is only on GitHub:
-
-```r
-install.packages("remotes")
-remotes::install_github("TheoreticalEcology/EcoData", dependencies = FALSE, build_vignettes = FALSE)
-```
-
-Further packages used by single scripts are loaded at the top of each script.
+Texts and slides [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), code MIT, see [LICENSE.md](LICENSE.md).

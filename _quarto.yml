@@ -1,0 +1,77 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+
+website:
+  title: "cito workshops"
+  site-url: https://citoverse.github.io/cito-workshop
+  repo-url: https://github.com/citoverse/cito-workshop
+  navbar:
+    left:
+      - text: Workshops
+        menu:
+          - text: "Mérida 2027 (ISEC)"
+            href: 2027-01-ISEC-Merida/index.qmd
+          - text: "cito workshop 2024"
+            href: 2024-10-CitoWorkshop/index.qmd
+    right:
+      - text: cito package
+        href: https://github.com/citoverse/cito
+      - icon: github
+        href: https://github.com/citoverse/cito-workshop
+        aria-label: GitHub repository
+  page-navigation: true
+  page-footer:
+    left: "Texts and slides: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), code: MIT ([license](https://github.com/citoverse/cito-workshop/blob/main/LICENSE.md))"
+    right: "[Legal notice / Privacy](https://florianhartig.github.io/impressum/)"
+  sidebar:
+    - id: isec2027
+      contents:
+        - section: "ISEC 2027, Mérida"
+          href: 2027-01-ISEC-Merida/index.qmd
+          contents:
+            - text: "1. Introduction to the cito package and first SDMs with cito"
+              href: 2027-01-ISEC-Merida/01-deep-sdm.qmd
+            - text: "2. Images and other complex data as predictors"
+              href: 2027-01-ISEC-Merida/02-complex-predictors.qmd
+            - text: "3. Sharing information: multi-species SDMs"
+              href: 2027-01-ISEC-Merida/03-multi-species.qmd
+            - text: "4. Conditional predictions: joint SDMs"
+              href: 2027-01-ISEC-Merida/04-joint-sdm.qmd
+            - text: "5. Using multiple data types: integrated SDMs"
+              href: 2027-01-ISEC-Merida/05-integrated-sdm.qmd
+    - id: cito2024
+      contents:
+        - section: "cito workshop 2024"
+          href: 2024-10-CitoWorkshop/index.qmd
+          contents:
+            - text: "1. Introduction to cito"
+              href: 2024-10-CitoWorkshop/01-intro.qmd
+            - text: "2. Explainable AI"
+              href: 2024-10-CitoWorkshop/02-xai.qmd
+            - text: "3. Convolutional networks"
+              href: 2024-10-CitoWorkshop/03-cnn.qmd
+            - text: "4. Embeddings, likelihoods"
+              href: 2024-10-CitoWorkshop/04-embeddings-likelihoods.qmd
+            - text: "5. Multi-species SDM"
+              href: 2024-10-CitoWorkshop/05-multi-species.qmd
+
+# computed results are stored in _freeze/ and committed, so that the GitHub
+# action needs neither R nor torch (see README.md)
+execute:
+  freeze: auto
+
+format:
+  html:
+    theme: [cosmo, theme.scss, website.scss]
+    toc: true
+    code-overflow: wrap
+
+# formulas without loading MathJax from an external server
+html-math-method: mathml
+
+language:
+  title-block-author-single: "Author / Instructor"
+  title-block-author-plural: "Authors / Instructors"
+  title-block-published: "Date"

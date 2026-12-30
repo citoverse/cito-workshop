@@ -1,0 +1,9 @@
+---
+title: "Conditional predictions: joint SDMs"
+subtitle: "cito workshop, ISEC 2027, Mérida"
+format:
+  revealjs:
+    theme: [default, ../theme.scss]
+---
+
+## In preparation

@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+// Colours for pages and slides: grey and black, blue only for links and buttons
+$cito-blue: #0b5ed7;
+$cito-text: #212529;
+$cito-light: #f8f9fa;
+$cito-border: #dee2e6;
+$cito-accent: #adb5bd;
+
+$primary: $cito-blue;
+$link-color: $cito-blue;
+$body-color: $cito-text;
+$presentation-heading-color: $cito-text;
+
+// system fonts, nothing is loaded from an external server
+$web-font-path: false;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+
+// pages
+$footer-fg: #495057;
+$navbar-bg: $cito-light;
+$navbar-fg: #495057;
+$navbar-hl: $cito-text;
+$toc-active-border: $cito-accent;
+$code-color: $cito-text;
+$code-bg: $cito-light;
+$code-block-bg: $cito-light;

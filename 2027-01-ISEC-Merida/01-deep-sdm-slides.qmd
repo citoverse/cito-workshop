@@ -1,0 +1,9 @@
+---
+title: "Introduction to the cito package and first SDMs with cito"
+subtitle: "cito workshop, ISEC 2027, Mérida"
+format:
+  revealjs:
+    theme: [default, ../theme.scss]
+---
+
+## In preparation

@@ -1,0 +1,19 @@
+---
+title: "Sharing information: multi-species SDMs"
+---
+
+<iframe class="slides-frame" src="03-multi-species-slides.html" title="Slides" allowfullscreen></iframe>
+
+[Open the slides in full screen](03-multi-species-slides.qmd){target="_blank"}
+
+*Planned content; it may still change.*
+
+## Standard approach
+
+- Hierarchical models for many species: species-specific random slopes share information between species
+
+## With cito
+
+- One network for all species with shared hidden layers
+- Alternative: species as an embedded factor
+- When does sharing information help, and when not?

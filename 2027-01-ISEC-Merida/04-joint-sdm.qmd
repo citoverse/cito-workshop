@@ -1,0 +1,18 @@
+---
+title: "Conditional predictions: joint SDMs"
+---
+
+<iframe class="slides-frame" src="04-joint-sdm-slides.html" title="Slides" allowfullscreen></iframe>
+
+[Open the slides in full screen](04-joint-sdm-slides.qmd){target="_blank"}
+
+*Planned content; it may still change.*
+
+## Standard approach
+
+- Joint SDMs, which estimate associations between species in addition to the effects of the environment
+
+## With cito
+
+- Conditional predictions: predict one species from the environment and the observed other species
+- Masking: hide some species during training, so that the network learns these predictions

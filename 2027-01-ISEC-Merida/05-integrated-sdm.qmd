@@ -1,0 +1,18 @@
+---
+title: "Using multiple data types: integrated SDMs"
+---
+
+<iframe class="slides-frame" src="05-integrated-sdm-slides.html" title="Slides" allowfullscreen></iframe>
+
+[Open the slides in full screen](05-integrated-sdm-slides.qmd){target="_blank"}
+
+*Planned content; it may still change.*
+
+## Standard approach
+
+- Integrated SDMs, which combine several data types in one model, e.g. presence-only and presence-absence data
+
+## With cito
+
+- One network for all data types
+- A custom loss function that combines the likelihoods of the data types

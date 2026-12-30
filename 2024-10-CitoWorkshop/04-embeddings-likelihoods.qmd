@@ -1,0 +1,76 @@
+---
+title: "Embeddings, likelihoods and residual checks"
+---
+
+```{r setup, message = FALSE}
+library(cito)
+library(ggplot2)
+library(DHARMa)
+data(Exam, package = "mlmRev")
+data(Salamanders, package = "glmmTMB")
+set.seed(42)
+torch::torch_manual_seed(42)
+```
+
+## Embeddings for grouping factors
+
+An embedding represents each level of a factor by a few numbers that the network learns. It is an alternative to a random effect if a factor has many levels. Here: exam scores (`normexam`) of students from 65 schools, with a reading test at the age of 11 (`standLRT`) and sex as predictors.
+
+```{r embedding, fig.show = "hide"}
+fitExam <- dnn(normexam ~ standLRT + sex + e(school, dim = 2L, lambda = 0.01),
+               data = Exam, verbose = FALSE)
+```
+
+The effect of the reading test can now differ between schools:
+
+```{r schools, warning = FALSE}
+#| fig-cap: "Effect of the reading test on the exam score, one line per school."
+effects <- lapply(unique(Exam$school), function(i) {
+  ale <- ALE(fitExam, variable = "standLRT", data = Exam[Exam$school == i, ], plot = FALSE)
+  cbind(ale$standLRT$data, school = i)
+})
+ggplot(do.call(rbind, effects), aes(x, y, group = school)) +
+  geom_line(alpha = 0.4) +
+  labs(x = "standLRT", y = "ALE") +
+  theme_bw()
+```
+
+## Count data and residual checks
+
+Counts of salamanders per species (partly split by life stage) in streams with and without mining. We simulate new data from the fitted model and compare them with the observations in DHARMa.
+
+::: {.panel-tabset}
+
+## Poisson
+
+The counts vary more than the Poisson distribution allows (overdispersion).
+
+```{r poisson, fig.show = "hide", message = FALSE}
+fitPois <- dnn(count ~ spp + mined, data = Salamanders, loss = "poisson", verbose = FALSE)
+```
+
+```{r poissonres, fig.width = 9, fig.height = 5}
+pred <- predict(fitPois, type = "response")[, 1]
+sims <- replicate(250, rpois(length(pred), pred))
+res <- createDHARMa(sims, Salamanders$count, pred, integerResponse = TRUE)
+plot(res)
+testDispersion(res, plot = FALSE)$p.value
+```
+
+## Negative binomial
+
+With the additional dispersion parameter, the tests show no problem.
+
+```{r nbinom, fig.show = "hide", message = FALSE}
+fitNB <- dnn(count ~ spp + mined, data = Salamanders, loss = "nbinom", verbose = FALSE)
+```
+
+```{r nbinomres, fig.width = 9, fig.height = 5}
+pred <- predict(fitNB, type = "response")
+sims <- replicate(250, as.vector(fitNB$loss$simulate(pred)))
+res <- createDHARMa(sims, Salamanders$count, pred[, 1], integerResponse = TRUE)
+plot(res)
+testDispersion(res, plot = FALSE)$p.value
+```
+
+:::

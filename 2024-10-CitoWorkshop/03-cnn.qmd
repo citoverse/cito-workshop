@@ -1,0 +1,69 @@
+---
+title: "Convolutional neural networks"
+---
+
+Predict the species of a flower from a photo, first with a small network trained from scratch, then with a pretrained one.
+
+## Data
+
+The dataset contains photos of flowers of five species with 80 x 80 pixels ([source on Kaggle](https://www.kaggle.com/datasets/alxmamaev/flowers-recognition)). `dataset_flower()` downloads it (277 MB).
+
+::: {.callout-note collapse="true"}
+## Error on Windows?
+On Windows the function saves a corrupt file. Download it once by hand:
+
+```r
+dir.create("~/.EcoData", showWarnings = FALSE)
+options(timeout = 1200)
+download.file("https://www.dropbox.com/s/slgml71w22of4n4/flower.rda?raw=1",
+              path.expand("~/.EcoData/flower.rda"), mode = "wb")
+```
+:::
+
+```{r data, message = FALSE}
+library(cito)
+set.seed(42)
+torch::torch_manual_seed(42)
+
+flower <- EcoData::dataset_flower()
+images <- aperm(flower$train / 255, c(1, 4, 2, 3))
+dim(images)   # images x channels x height x width
+labels <- factor(flower$labels,
+                 labels = c("daisy", "dandelion", "rose", "sunflower", "tulip"))
+table(labels)
+```
+
+We hold out 500 photos to test the networks.
+
+```{r split}
+test <- sample.int(nrow(images), 500)
+accuracy <- function(fit) {
+  pred <- predict(fit, images[test, , , ], type = "response")
+  mean(apply(pred, 1, which.max) == as.integer(labels[test]))
+}
+```
+
+## Training from scratch
+
+```{r architecture}
+architecture <- create_architecture(conv(16), maxPool(), conv(32), maxPool(), conv(32), maxPool(), linear(32L))
+```
+
+```{r cnn}
+fitCNN <- cnn(images[-test, , , ], labels[-test], architecture, loss = "cross-entropy",
+              optimizer = "adam", lr = 0.001, epochs = 10L, validation = 0.1, device = "cpu", verbose = FALSE)
+accuracy(fitCNN)
+```
+
+With five species, guessing gives an accuracy of about 0.2.
+
+## Transfer learning
+
+A network pretrained on a large collection of photos already recognizes general patterns such as edges and textures. We only train a new output layer.
+
+```{r transfer, fig.show = "hide", message = FALSE}
+fitResnet <- cnn(images[-test, , , ], labels[-test], create_architecture(transfer("resnet18")),
+                 loss = "cross-entropy", optimizer = "adam", lr = 0.001, epochs = 5L,
+                 validation = 0.1, device = "cpu", verbose = FALSE)
+accuracy(fitResnet)
+```

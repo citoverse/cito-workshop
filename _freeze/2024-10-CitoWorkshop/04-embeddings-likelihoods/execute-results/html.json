@@ -1,0 +1,17 @@
+{
+  "hash": "578baeda6cc2cefa5b4a6b08ceafbb53",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Embeddings, likelihoods and residual checks\"\n---\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(cito)\nlibrary(ggplot2)\nlibrary(DHARMa)\ndata(Exam, package = \"mlmRev\")\ndata(Salamanders, package = \"glmmTMB\")\nset.seed(42)\ntorch::torch_manual_seed(42)\n```\n:::\n\n\n## Embeddings for grouping factors\n\nAn embedding represents each level of a factor by a few numbers that the network learns. It is an alternative to a random effect if a factor has many levels. Here: exam scores (`normexam`) of students from 65 schools, with a reading test at the age of 11 (`standLRT`) and sex as predictors.\n\n\n::: {.cell}\n\n```{.r .cell-code}\nfitExam <- dnn(normexam ~ standLRT + sex + e(school, dim = 2L, lambda = 0.01),\n               data = Exam, verbose = FALSE)\n```\n:::\n\n\nThe effect of the reading test can now differ between schools:\n\n\n::: {.cell}\n\n```{.r .cell-code}\neffects <- lapply(unique(Exam$school), function(i) {\n  ale <- ALE(fitExam, variable = \"standLRT\", data = Exam[Exam$school == i, ], plot = FALSE)\n  cbind(ale$standLRT$data, school = i)\n})\nggplot(do.call(rbind, effects), aes(x, y, group = school)) +\n  geom_line(alpha = 0.4) +\n  labs(x = \"standLRT\", y = \"ALE\") +\n  theme_bw()\n```\n\n::: {.cell-output-display}\n![Effect of the reading test on the exam score, one line per school.](04-embeddings-likelihoods_files/figure-html/schools-1.png){width=672}\n:::\n:::\n\n\n## Count data and residual checks\n\nCounts of salamanders per species (partly split by life stage) in streams with and without mining. We simulate new data from the fitted model and compare them with the observations in DHARMa.\n\n::: {.panel-tabset}\n\n## Poisson\n\nThe counts vary more than the Poisson distribution allows (overdispersion).\n\n\n::: {.cell}\n\n```{.r .cell-code}\nfitPois <- dnn(count ~ spp + mined, data = Salamanders, loss = \"poisson\", verbose = FALSE)\n```\n:::\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\npred <- predict(fitPois, type = \"response\")[, 1]\nsims <- replicate(250, rpois(length(pred), pred))\nres <- createDHARMa(sims, Salamanders$count, pred, integerResponse = TRUE)\nplot(res)\n```\n\n::: {.cell-output-display}\n![](04-embeddings-likelihoods_files/figure-html/poissonres-1.png){width=864}\n:::\n\n```{.r .cell-code}\ntestDispersion(res, plot = FALSE)$p.value\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 0\n```\n\n\n:::\n:::\n\n\n## Negative binomial\n\nWith the additional dispersion parameter, the tests show no problem.\n\n\n::: {.cell}\n\n```{.r .cell-code}\nfitNB <- dnn(count ~ spp + mined, data = Salamanders, loss = \"nbinom\", verbose = FALSE)\n```\n:::\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\npred <- predict(fitNB, type = \"response\")\nsims <- replicate(250, as.vector(fitNB$loss$simulate(pred)))\nres <- createDHARMa(sims, Salamanders$count, pred[, 1], integerResponse = TRUE)\nplot(res)\n```\n\n::: {.cell-output-display}\n![](04-embeddings-likelihoods_files/figure-html/nbinomres-1.png){width=864}\n:::\n\n```{.r .cell-code}\ntestDispersion(res, plot = FALSE)$p.value\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 0.4\n```\n\n\n:::\n:::\n\n\n:::\n",
+    "supporting": [
+      "04-embeddings-likelihoods_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

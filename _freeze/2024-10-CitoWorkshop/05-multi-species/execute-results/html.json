@@ -1,0 +1,17 @@
+{
+  "hash": "122c732da6981470319e4a496c96175b",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Multi-species SDM\"\n---\n\nOne network predicts the occurrence of 12 eucalypt species from the environment. All species share the hidden layers.\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(cito)\nlibrary(ggplot2)\nset.seed(42)\ntorch::torch_manual_seed(42)\n\nload(url(\"https://github.com/TheoreticalEcology/s-jSDM/raw/master/sjSDM/data/eucalypts.rda\"))\ndf <- data.frame(eucalypts$PA, scale(eucalypts$env))\ndim(df)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 458  19\n```\n\n\n:::\n:::\n\n\n## Several responses with cbind()\n\n\n::: {.cell}\n\n```{.r .cell-code}\nfit <- dnn(cbind(ALA, ARE, BAX, CAM, GON, MEL, OBL, OVA, WIL, ALP, VIM, ARO.SAB) ~ .,\n           data = df, loss = \"bernoulli\", hidden = c(50L, 50L), epochs = 200L, batchsize = 50L,\n           lr = 0.1, lambda = 0.001, alpha = 1, validation = 0.2,\n           lr_scheduler = config_lr_scheduler(\"reduce_on_plateau\", patience = 7),\n           early_stopping = 14, verbose = FALSE)\n```\n\n::: {.cell-output-display}\n![](05-multi-species_files/figure-html/fit-1.png){width=672}\n:::\n:::\n\n\n- `lr_scheduler` reduces the learning rate if the loss has not decreased for 7 epochs\n- `early_stopping` ends the training if the validation loss has not decreased for 14 epochs\n\nThe predictions have one column per species:\n\n\n::: {.cell}\n\n```{.r .cell-code}\nround(head(predict(fit, type = \"response\"), 3), 2)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n   ALA  ARE  BAX  CAM  GON  MEL  OBL  OVA  WIL  ALP  VIM ARO.SAB\n1 0.13 0.01 0.55 0.01 0.01 0.04 0.31 0.01 0.38 0.23 0.03    0.06\n2 0.14 0.02 0.49 0.01 0.02 0.03 0.25 0.01 0.35 0.33 0.02    0.04\n3 0.11 0.02 0.51 0.01 0.02 0.03 0.27 0.01 0.39 0.29 0.02    0.05\n```\n\n\n:::\n:::\n\n\n## Effects per species\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplots <- ALE(fit, variable = \"cvTemp\", plot = FALSE)\ndo.call(gridExtra::grid.arrange, plots)\n```\n\n::: {.cell-output-display}\n![Effect of temperature variability (cvTemp) on each species.](05-multi-species_files/figure-html/ale-1.png){width=864}\n:::\n:::\n\n\nFor confidence bands, add `bootstrap = 20L` to the `dnn()` call.\n",
+    "supporting": [
+      "05-multi-species_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
